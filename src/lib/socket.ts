@@ -1,6 +1,6 @@
 import { io, type Socket } from "socket.io-client";
 import type { QueryClient } from "@tanstack/react-query";
-import { getApiAccessToken } from "./api";
+import { API_BASE_URL, getApiAccessToken } from "./api";
 import { toast } from "sonner";
 
 let socket: Socket | null = null;
@@ -11,7 +11,7 @@ export function connectRealtimeSocket(queryClient: QueryClient, organizationId: 
   if (!token) return;
 
   if (!socket) {
-    socket = io({
+    socket = io(API_BASE_URL || undefined, {
       auth: { token },
       withCredentials: true,
       transports: ["websocket", "polling"],

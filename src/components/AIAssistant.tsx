@@ -5,7 +5,7 @@ import { Card } from "./ui/card";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { useApp } from "../context/AppContext";
-import { apiRequest, getApiAccessToken } from "../lib/api";
+import { apiRequest, getApiAccessToken, resolveApiUrl } from "../lib/api";
 import { toast } from "sonner";
 
 interface ConversationMessage {
@@ -112,7 +112,7 @@ export function AIAssistant() {
       if (token) headers.Authorization = `Bearer ${token}`;
       if (activeOrg.id) headers["X-Organization-Id"] = activeOrg.id;
 
-      const res = await fetch(`/api/v1/ai/conversations/${targetConvId}/stream`, {
+      const res = await fetch(resolveApiUrl(`/api/v1/ai/conversations/${targetConvId}/stream`), {
         method: "POST",
         headers,
         credentials: "include",

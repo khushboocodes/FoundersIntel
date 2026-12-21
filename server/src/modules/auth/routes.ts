@@ -26,10 +26,11 @@ const resetSchema = z.object({ token: z.string().min(4), newPassword: z.string()
 const verifySchema = z.object({ token: z.string().min(4) });
 
 function setRefreshCookie(reply: { setCookie: (n: string, v: string, o: object) => void }, token: string) {
+  const isProd = env.NODE_ENV === "production";
   reply.setCookie("refresh_token", token, {
     httpOnly: true,
-    sameSite: "lax",
-    secure: env.NODE_ENV === "production",
+    sameSite: isProd ? "none" : "lax",
+    secure: isProd,
     path: "/api/v1/auth",
     maxAge: env.JWT_REFRESH_EXPIRES_DAYS * 24 * 60 * 60,
   });

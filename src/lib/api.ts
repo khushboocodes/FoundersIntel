@@ -1,3 +1,10 @@
+export const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
+
+export function resolveApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) return path;
+  return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
+
 export interface ApiErrorShape {
   code: string;
   message: string;
@@ -36,7 +43,7 @@ export async function refreshAccessToken(): Promise<string | null> {
   if (refreshPromise) return refreshPromise;
   refreshPromise = (async () => {
     try {
-      const res = await fetch("/api/v1/auth/refresh", {
+      const res = await fetch(resolveApiUrl("/api/v1/auth/refresh"), {
         method: "POST",
         credentials: "include",
       });
@@ -75,7 +82,7 @@ export async function apiRequest<T>(path: string, options: RequestOptions = {}):
     headers.set("X-Organization-Id", activeOrganizationId);
   }
 
-  const res = await fetch(path, {
+  const res = await fetch(resolveApiUrl(path), {
     ...options,
     headers,
     credentials: "include",
