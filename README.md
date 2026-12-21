@@ -43,36 +43,38 @@ A full-stack, zero-cost (`₹0` / `$0` stack) SaaS operating workspace for early
 ### 1. System Architecture
 ```mermaid
 flowchart TB
-  subgraph Client["Frontend (React 18 + Vite 6 + Tailwind v4)"]
-    LP["Animated Landing Page (/)"]
-    AUTH["Auth & Onboarding (/login, /signup)"]
-    APP["Workspace Shell (12 Consolidated Modules)"]
-    PUB["Public Share Views (/investor/:token)"]
+  subgraph Client["Frontend - React 18, Vite 6, Tailwind v4"]
+    LP["Animated Landing Page"]
+    AUTH["Auth and Onboarding"]
+    APP["Workspace Shell - 12 Modules"]
+    PUB["Public Investor Share Link"]
   end
 
-  subgraph API["Backend (Fastify 5 Modular Monolith — :4000)"]
-    MW["Auth (Argon2id + JWT) & Tenant RBAC Middleware"]
-    V1["Core API (/api/v1/*)"]
-    V2["Intelligence API (/api/v2/*)"]
-    RT["Socket.IO (Real-Time Sync) & SSE (AI Streaming)"]
+  subgraph API["Backend - Fastify 5 Modular Monolith"]
+    MW["Auth Argon2id, JWT and Tenant RBAC"]
+    V1["Core API v1"]
+    V2["Intelligence API v2"]
+    RT["Socket.IO Sync and SSE Streaming"]
     GW["Hybrid Zero-Cost AIGateway"]
   end
 
-  subgraph Infra["Docker Infrastructure (project: foundersintel)"]
-    PG[("PostgreSQL 16 + pgvector (:5433)")]
-    RD[("Redis 7 (:6379)")]
-    MP["Mailpit SMTP (:1025 / :8025)"]
-    FS["Local File Storage (./uploads)"]
+  subgraph Infra["Docker Infrastructure - foundersintel"]
+    PG[("PostgreSQL 16 and pgvector")]
+    RD[("Redis 7")]
+    MP["Mailpit SMTP"]
+    FS["Local File Storage"]
   end
 
-  subgraph AI["AI Providers (Switched via AI_PROVIDER)"]
-    OL["Ollama Local (llama3.2:3b, qwen2.5:3b, nomic-embed-text)"]
-    GM["Gemini Free Tier (gemini-2.5-flash, text-embedding-004)"]
+  subgraph AI["AI Providers via AI_PROVIDER"]
+    OL["Ollama Local"]
+    GM["Gemini Free Tier"]
     GQ["Groq Free Tier Fallback"]
   end
 
-  Client -->|REST / Cookies| MW
-  APP <-->|WebSocket & SSE| RT
+  AUTH -->|"REST and Cookies"| MW
+  APP -->|"REST and JWT"| MW
+  PUB -->|"Public GET"| V1
+  APP <-->|"WebSocket and SSE"| RT
   MW --> V1
   MW --> V2
   V1 --> PG
@@ -90,38 +92,38 @@ flowchart TB
 ### 2. Auth & Multi-Tenant Request Flow
 ```mermaid
 sequenceDiagram
-  actor U as User (Browser)
-  participant W as React App (:3000)
-  participant A as Fastify API (:4000)
-  participant D as PostgreSQL (pgvector)
+  actor U as User
+  participant W as React App
+  participant A as Fastify API
+  participant D as PostgreSQL
 
-  U->>W: Sign in (email + password)
+  U->>W: Sign in with email and password
   W->>A: POST /api/v1/auth/login
-  A->>D: Verify Argon2id hash & load memberships
-  A-->>W: JWT Access Token + httpOnly Refresh Cookie
-  W->>A: API request (Bearer JWT + X-Organization-Id)
-  A->>A: Validate JWT, organization membership & RBAC permission
-  A->>D: Execute tenant-scoped query & record audit event
+  A->>D: Verify Argon2id hash and load memberships
+  A-->>W: JWT Access Token and httpOnly Refresh Cookie
+  W->>A: API request with Bearer JWT and X-Organization-Id
+  A->>A: Validate JWT, membership, and RBAC permission
+  A->>D: Execute tenant-scoped query and audit log
   D-->>A: Scoped data
-  A-->>W: JSON response (+ Socket.IO refresh event on mutations)
+  A-->>W: JSON response and Socket.IO refresh event
 ```
 
 ### 3. Hybrid AI & Real-Time SSE Streaming Flow
 ```mermaid
 flowchart LR
-  IN["Founder Prompt / Pitch Answer"] --> CTX["Tenant-Scoped Context Retrieval"]
-  CTX --> PGV[("PostgreSQL Metrics + pgvector (768-dim)")]
-  PGV --> PR["Prompt Builder (v2 Rubric / Co-Founder)"]
-  PR --> GW["AIGateway (generateCompletionStream)"]
-  GW -->|"AI_PROVIDER=ollama"| OL["Ollama NDJSON Stream"]
-  GW -->|"AI_PROVIDER=gemini"| GM["Gemini SSE Stream"]
-  GW -->|"AI_PROVIDER=groq"| GQ["Groq SSE Stream"]
-  GW -->|"Offline / Error"| FB["Deterministic Signal-Aware Fallback"]
-  OL --> SSE["SSE Tokens (event: token -> event: done)"]
+  IN["Founder Prompt or Pitch Answer"] --> CTX["Tenant-Scoped Context Retrieval"]
+  CTX --> PGV[("PostgreSQL and pgvector 768-dim")]
+  PGV --> PR["Prompt Builder"]
+  PR --> GW["AIGateway Streaming"]
+  GW -->|"ollama"| OL["Ollama NDJSON Stream"]
+  GW -->|"gemini"| GM["Gemini SSE Stream"]
+  GW -->|"groq"| GQ["Groq SSE Stream"]
+  GW -->|"offline fallback"| FB["Deterministic Fallback"]
+  OL --> SSE["SSE Token Stream"]
   GM --> SSE
   GQ --> SSE
   FB --> SSE
-  SSE --> UI["Live UI + Persisted ai_messages / ai_evaluations"]
+  SSE --> UI["Live UI and Persisted Messages"]
 ```
 
 ### 4. Product Module Map
@@ -130,27 +132,27 @@ flowchart LR
   FI["FoundersIntel"]
 
   FI --> PUB["Public"]
-  PUB --> P1["Landing Page (/)"]
-  PUB --> P2["Auth (/login, /signup)"]
-  PUB --> P3["Investor Share (/investor/:token)"]
+  PUB --> P1["Landing Page"]
+  PUB --> P2["Auth"]
+  PUB --> P3["Investor Share"]
 
   FI --> CORE["Core"]
   CORE --> C1["Dashboard"]
-  CORE --> C2["Command Center (OKRs, Board)"]
-  CORE --> C3["Tasks (Kanban)"]
+  CORE --> C2["Command Center"]
+  CORE --> C3["Tasks"]
   CORE --> C4["Teams"]
 
-  FI --> CAP["Capital & Strategy"]
-  CAP --> S1["Finance Hub (AI CFO, Analytics, Budget)"]
-  CAP --> S2["Fundraising Hub (Rounds, Directory, Cap Table, Data Rooms)"]
+  FI --> CAP["Capital and Strategy"]
+  CAP --> S1["Finance Hub"]
+  CAP --> S2["Fundraising Hub"]
   CAP --> S3["Pitch Desk"]
-  CAP --> S4["Pitch Practice (Multi-Turn VC Q&A)"]
+  CAP --> S4["Pitch Practice"]
   CAP --> S5["Investor View"]
-  CAP --> S6["Company DNA Hub (Unit Economics, Readiness)"]
+  CAP --> S6["Company DNA Hub"]
 
   FI --> WS["Workspace"]
-  WS --> W1["AI Lab Hub (Co-Founder SSE, Intel Lab)"]
-  WS --> W2["Settings Hub (Profile, Audit, Billing)"]
+  WS --> W1["AI Lab Hub"]
+  WS --> W2["Settings Hub"]
 ```
 
 ## Prerequisites
