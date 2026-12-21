@@ -1,0 +1,366 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 15px;
+  --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Warm Sunlit Paper Light — cheerful, crisp, architectural */
+  --background: #fcfbf8;
+  --foreground: #1c1917;
+  --card: #ffffff;
+  --card-foreground: #1c1917;
+  --popover: #ffffff;
+  --popover-foreground: #1c1917;
+
+  /* Crisp ink primary chrome with vibrant warm accent details */
+  --primary: #1c1917;
+  --primary-foreground: #fcfbf8;
+  --primary-light: #44403c;
+  --primary-dark: #0c0a09;
+
+  /* Warm raised & muted surfaces */
+  --secondary: #f4f1ea;
+  --secondary-foreground: #1c1917;
+  --muted: #f2efe7;
+  --muted-foreground: #666057;
+  --accent: #efeae0;
+  --accent-foreground: #1c1917;
+
+  /* Cheerful semantic colors tuned for light paper */
+  --success: #059669;
+  --success-foreground: #ffffff;
+  --warning: #d97706;
+  --warning-foreground: #ffffff;
+  --destructive: #dc2626;
+  --destructive-foreground: #ffffff;
+
+  /* Hairline warm borders & inputs */
+  --border: rgba(28, 25, 23, 0.09);
+  --input: rgba(28, 25, 23, 0.11);
+  --input-background: #f6f4ee;
+  --switch-background: #d6d0c4;
+  --ring: rgba(217, 119, 6, 0.35);
+
+  /* Cheerful, high-clarity chart & service hues */
+  --chart-1: #d97706;
+  --chart-2: #059669;
+  --chart-3: #0284c7;
+  --chart-4: #db2777;
+  --chart-5: #7c3aed;
+
+  /* Nested radius base */
+  --radius: 0.75rem;
+
+  /* Sidebar / alternating warm band */
+  --sidebar: #f5f2eb;
+  --sidebar-foreground: #1c1917;
+  --sidebar-primary: #1c1917;
+  --sidebar-primary-foreground: #fcfbf8;
+  --sidebar-accent: #eae5da;
+  --sidebar-accent-foreground: #1c1917;
+  --sidebar-border: rgba(28, 25, 23, 0.08);
+  --sidebar-ring: rgba(217, 119, 6, 0.35);
+
+  /* Font weights (deliberately restrained) */
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+}
+
+.dark {
+  /* Ember Graphite Dark — deep neutral charcoal, zero purple/navy tint */
+  --background: #141415;
+  --foreground: #ededed;
+  --card: #19191b;
+  --card-foreground: #ededed;
+  --popover: #1c1c1e;
+  --popover-foreground: #ededed;
+
+  /* Primary chrome button is off-white with dark ink */
+  --primary: #ededed;
+  --primary-foreground: #141415;
+  --primary-light: #ffffff;
+  --primary-dark: #d4d4d8;
+
+  /* Surface steps */
+  --secondary: #232325;
+  --secondary-foreground: #ededed;
+  --muted: #202022;
+  --muted-foreground: #85858b;
+  --accent: #232325;
+  --accent-foreground: #ededed;
+
+  /* Toned semantic colors for dark ramp */
+  --success: #4cc38a;
+  --success-foreground: #0f1f17;
+  --warning: #f5b942;
+  --warning-foreground: #1f1708;
+  --destructive: #e5484d;
+  --destructive-foreground: #ffffff;
+
+  /* Hairlines: primary text at ~8% opacity */
+  --border: rgba(237, 237, 237, 0.08);
+  --input: rgba(237, 237, 237, 0.08);
+  --input-background: #1c1c1e;
+  --switch-background: #303033;
+  --ring: rgba(237, 237, 237, 0.24);
+
+  /* Rich multi-hue series strictly inside charts & tiny dots */
+  --chart-1: #f5b942;
+  --chart-2: #4cc38a;
+  --chart-3: #56b4e9;
+  --chart-4: #ec6fa6;
+  --chart-5: #9b87f5;
+
+  /* Deepest sidebar surface */
+  --sidebar: #0f0f10;
+  --sidebar-foreground: #ededed;
+  --sidebar-primary: #ededed;
+  --sidebar-primary-foreground: #141415;
+  --sidebar-accent: #232325;
+  --sidebar-accent-foreground: #ededed;
+  --sidebar-border: rgba(237, 237, 237, 0.07);
+  --sidebar-ring: rgba(237, 237, 237, 0.24);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    font-size: var(--font-size);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Signature active nav surface (warm sunlit paper in light, subtle graphite step in dark) */
+.nav-row-active {
+  background: linear-gradient(180deg, #ffffff 0%, #f5f1e8 100%);
+  border: 1px solid rgba(28, 25, 23, 0.12);
+  box-shadow: 0 2px 8px -4px rgba(28, 25, 23, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  color: #1c1917;
+}
+
+.dark .nav-row-active {
+  background: linear-gradient(180deg, #27272a 0%, #1e1e20 100%);
+  border: 1px solid rgba(237, 237, 237, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  color: #ededed;
+}
+
+/* Keycap micro-component */
+.keycap {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+}
+
+/* Tabular figures for every monetary, runway & percentage readout */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Calm scrollbars matching graphite ramp */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(133, 133, 139, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(133, 133, 139, 0.5);
+}
+
+/* Single subtle page entrance animation */
+@keyframes unslop-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-in {
+  animation: unslop-enter 320ms var(--ease-out) both;
+}
+
+.fade-in {
+  animation: unslop-enter 260ms var(--ease-out) both;
+}
+
+/* Landing page signal-propagation beam & card reveal */
+@keyframes landing-dash-flow {
+  from {
+    stroke-dashoffset: 190;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.landing-flow-dash {
+  animation: landing-dash-flow 1900ms linear infinite;
+}
+
+@keyframes landing-card-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.landing-card-pop {
+  animation: landing-card-in 380ms var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-flow-dash,
+  .landing-card-pop {
+    animation: none;
+  }
+}
+
+/* Theme switch directional vertical shutter wipe (View Transitions API) */
+@keyframes theme-shutter-down {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes theme-shutter-up {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+html[data-theme-transition]::view-transition-old(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  animation: none;
+}
+
+html[data-theme-transition]::view-transition-new(root) {
+  z-index: 2;
+  mix-blend-mode: normal;
+  animation: 560ms cubic-bezier(0.77, 0, 0.175, 1) both theme-shutter-down;
+}
+
+html[data-theme-transition="dark"]::view-transition-new(root) {
+  animation-name: theme-shutter-up;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root),
+  html[data-theme-transition]::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html.theme-switching,
+  html.theme-switching *,
+  html.theme-switching ::before,
+  html.theme-switching ::after {
+    transition:
+      background-color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+      color 350ms cubic-bezier(0.4, 0, 0.2, 1),
+      border-color 350ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+  }
+}
