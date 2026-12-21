@@ -156,7 +156,7 @@ flowchart LR
 ```
 
 ## Prerequisites
-See [`requirements.txt`](./requirements.txt) for the complete system, container, AI model, and package requirements list.
+See [`REQUIREMENTS.md`](./REQUIREMENTS.md) for the complete system, container, AI model, and package requirements list.
 
 Quick minimums:
 - Node.js `>=20.x` (`22 LTS` recommended) & npm `>=10.x`
@@ -236,7 +236,7 @@ npm run build
 ```
 
 ## Requirements
-- [`requirements.txt`](./requirements.txt) — Complete runtime, Docker, AI model, and package requirements
+- [`REQUIREMENTS.md`](./REQUIREMENTS.md) — Complete runtime, Docker, AI model, and package requirements
 
 ## Author
 **Khushboo Khator** (`khushboocodes`)
