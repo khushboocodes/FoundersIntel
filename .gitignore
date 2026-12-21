@@ -1,0 +1,69 @@
+# Dependencies
+node_modules/
+server/node_modules/
+
+# Build & compiled outputs
+build/
+dist/
+server/dist/
+*.tsbuildinfo
+
+# Environment & secrets (keep only *.env.example templates public)
+.env
+.env.*
+!.env.example
+server/.env
+server/.env.*
+!server/.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cert
+id_rsa*
+
+# Database backups, dumps & local databases
+backups/
+*.sql
+*.dump
+*.bak
+*.sqlite
+*.sqlite3
+*.db
+
+# Runtime uploads & generated artifacts
+server/uploads/
+uploads/
+*.zip
+*.tar.gz
+
+# Logs & caches
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+coverage/
+.cache/
+.turbo/
+.vite/
+
+# Test reports
+playwright-report/
+test-results/
+blob-report/
+
+# Private / internal planning, status & AI tooling docs (kept local only)
+docs/
+PROJECT_STATUS.md
+.agents/
+src/README.md
+src/components/CHATBOT_README.md
+
+# Editor & OS metadata
+.vscode/
+.idea/
+.history/
+.DS_Store
+Thumbs.db
+desktop.ini

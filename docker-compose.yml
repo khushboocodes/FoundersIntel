@@ -1,0 +1,46 @@
+name: foundersintel
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: foundersintel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: foundersintel
+      POSTGRES_PASSWORD: foundersintel_dev_password
+      POSTGRES_DB: foundersintel
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U foundersintel -d foundersintel"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: foundersintel-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mailpit:
+    image: axllent/mailpit:latest
+    container_name: foundersintel-mailpit
+    restart: unless-stopped
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
+volumes:
+  pgdata:
+  redisdata:
