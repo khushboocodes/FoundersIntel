@@ -1,0 +1,22 @@
+stage,metric_name,p25,median,p75,unit,source_name
+pre-seed,mrr_growth_mom,5,12,25,%,ChartMogul & BVP Public Benchmarks
+pre-seed,gross_margin,60,72,82,%,BVP Cloud Benchmarks
+pre-seed,net_revenue_retention,85,100,115,%,ChartMogul SaaS Benchmarks
+pre-seed,monthly_churn,4.0,2.5,1.5,%,ChartMogul SaaS Benchmarks
+pre-seed,cac_payback_months,18,12,8,months,OpenView / BVP Public Benchmarks
+pre-seed,runway_months,9,15,24,months,Startup Stage Norm
+pre-seed,nps,25,45,65,score,B2B SaaS Norm
+seed,mrr_growth_mom,8,15,22,%,ChartMogul & BVP Public Benchmarks
+seed,gross_margin,68,76,84,%,BVP Cloud Benchmarks
+seed,net_revenue_retention,95,108,120,%,ChartMogul SaaS Benchmarks
+seed,monthly_churn,3.0,1.8,1.0,%,ChartMogul SaaS Benchmarks
+seed,cac_payback_months,16,11,7,months,OpenView / BVP Public Benchmarks
+seed,runway_months,12,18,24,months,Startup Stage Norm
+seed,nps,35,55,70,score,B2B SaaS Norm
+series-a,mrr_growth_mom,6,11,16,%,ChartMogul & BVP Public Benchmarks
+series-a,gross_margin,72,79,85,%,BVP Cloud Benchmarks
+series-a,net_revenue_retention,100,115,128,%,ChartMogul SaaS Benchmarks
+series-a,monthly_churn,2.0,1.2,0.7,%,ChartMogul SaaS Benchmarks
+series-a,cac_payback_months,18,13,9,months,OpenView / BVP Public Benchmarks
+series-a,runway_months,15,20,30,months,Startup Stage Norm
+series-a,nps,40,60,75,score,B2B SaaS Norm

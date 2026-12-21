@@ -1,0 +1,11 @@
+name,domain,website,founded_year,funding_stage,last_funding_type,last_funding_at,last_funding_usd,funding_total_usd,employees_enum,city,country,category_groups
+Mistral AI,mistral.ai,https://mistral.ai,2023,series_d_plus,series_d,2026-09-08,3487686722,7495504669,c_01001_05000,paris-ile-de-france,france,artificial-intelligence|software
+Cohere,cohere.com,https://cohere.com,2019,series_d_plus,series_e,2026-10-29,0,1713655555,c_00501_01000,toronto-ontario,canada,artificial-intelligence|software
+DeepSeek,deepseek.com,https://www.deepseek.com,2023,series_b,series_b,2026-10-22,15878484653,23274606127,c_00101_00250,hangzhou-zhejiang,china-500a,artificial-intelligence|software
+Kalshi,kalshi.com,https://kalshi.com,2018,series_d_plus,series_g,2026-10-29,1000000000,3875094988,c_00101_00250,new-york-new-york,united-states,artificial-intelligence|financial-services|software
+SpaceXAI,x.ai,https://x.ai,2023,series_d_plus,series_e,2026-01-06,20000000000,42882485523,c_01001_05000,palo-alto-california,united-states,artificial-intelligence|hardware|software
+Harvey,harvey.ai,https://www.harvey.ai,2022,series_d_plus,series_h,2026-09-09,550000000,1775000000,c_00501_01000,san-francisco-california,united-states,artificial-intelligence|software
+Isomorphic Labs,isomorphiclabs.com,https://www.isomorphiclabs.com,2021,series_c,series_c,2026-11-17,5000000000,7701654000,c_00251_00500,london-england,united-kingdom,artificial-intelligence|biotechnology|health-care|software
+Databento,databento.com,https://www.databento.com,2019,series_c,series_c,2026-11-12,100000000,234550000,c_00011_00050,salt-lake-city-utah,united-states,financial-services
+Legora,legora.com,https://legora.com,2023,series_d_plus,series_e,2026-10-21,550000000,1416000000,c_00501_01000,stockholm-stockholms-lan,sweden,artificial-intelligence|software
+Together AI,together.ai,https://www.together.ai,2022,series_c,series_c,2026-07-01,800000000,1333500000,c_00251_00500,san-francisco-california,united-states,artificial-intelligence|software

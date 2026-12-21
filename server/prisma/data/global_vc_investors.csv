@@ -1,0 +1,11 @@
+name,entity,types,stages,city,country,founded,website,investments,exits,email_masked
+Y Combinator,organization,accelerator,convertible_note|early_stage_venture|grant|late_stage_venture|non_equity_assistance|private_equity|seed|venture,mountain-view-california,united-states,2005,https://www.ycombinator.com,8719,783,in***@ycombinator.com
+Techstars,organization,accelerator|venture_capital,convertible_note|early_stage_venture|non_equity_assistance|seed|venture,new-york-new-york,united-states,2006,https://www.techstars.com,6842,638,in***@techstars.com
+MassChallenge,organization,accelerator,grant|non_equity_assistance,boston-massachusetts,united-states,2009,https://masschallenge.org,3225,267,co***@masschallenge.org
+500 Global,organization,accelerator|micro_vc|venture_capital,early_stage_venture|late_stage_venture|seed|venture,palo-alto-california,united-states,2010,http://500.co,3424,469,pr***@500.co
+National Science Foundation,organization,entrepreneurship_program|government_office,grant|seed,alexandria-virginia,united-states,1950,https://www.nsf.gov,4642,269,in***@nsf.gov
+SOSV,organization,venture_capital,early_stage_venture|seed,princeton-new-jersey,united-states,1995,https://sosv.com,2865,98,co***@sosv.com
+Plug and Play,organization,accelerator|co_working_space|university_program|venture_capital,early_stage_venture|non_equity_assistance|private_equity|seed,sunnyvale-california,united-states,2006,https://www.plugandplaytechcenter.com,2592,230,pr***@pnptc.com
+Alumni Ventures,organization,angel_group|micro_vc|venture_capital,convertible_note|early_stage_venture|initial_coin_offering|late_stage_venture|seed|venture,manchester-new-hampshire,united-states,2014,http://www.av.vc,2424,263,in***@av.vc
+New Enterprise Associates,organization,venture_capital,convertible_note|debt|early_stage_venture|late_stage_venture|post_ipo|venture,menlo-park-california,united-states,1977,http://www.nea.com,2398,670,bd***@nea.com
+Antler,organization,venture_capital,early_stage_venture|seed|venture,singapore-central-region,singapore,2018,https://antler.co,2309,24,ma***@antler.co
