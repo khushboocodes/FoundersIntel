@@ -15,7 +15,8 @@ import { ErrorBoundary, PageLoader } from "./components/common/StateViews";
 const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
-      staleTime: 15_000,
+      staleTime: 60_000,
+      gcTime: 10 * 60_000,
       retry: 1,
       refetchOnWindowFocus: false,
     },
@@ -80,6 +81,29 @@ function AuthenticatedShell() {
     document.title = "FoundersIntel - Founder Intelligence Platform";
   }, []);
 
+  // Warm up main route chunks during browser idle time so every page switch feels instant
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const warm = () => {
+      void import("./components/Dashboard");
+      void import("./components/CommandCenter");
+      void import("./components/FinanceHub");
+      void import("./components/FundraisingHub");
+      void import("./components/PitchSimulator");
+      void import("./components/AiLabHub");
+    };
+    const w = window as Window & {
+      requestIdleCallback?: (cb: () => void) => number;
+      cancelIdleCallback?: (id: number) => void;
+    };
+    if (typeof w.requestIdleCallback === "function") {
+      const id = w.requestIdleCallback(warm);
+      return () => w.cancelIdleCallback?.(id);
+    }
+    const timer = window.setTimeout(warm, 900);
+    return () => window.clearTimeout(timer);
+  }, [isAuthenticated]);
+
   // Public shareable Investor View link works without login
   if (location.pathname.startsWith("/investor/")) {
     return (
@@ -93,7 +117,13 @@ function AuthenticatedShell() {
     );
   }
 
-  if (isBootstrapping) {
+  const isPublicEntry =
+    location.pathname === "/" ||
+    location.pathname === "/login" ||
+    location.pathname === "/signup";
+
+  // Show loader only on protected routes while verifying an active session
+  if (isBootstrapping && !isPublicEntry) {
     return <PageLoader />;
   }
 

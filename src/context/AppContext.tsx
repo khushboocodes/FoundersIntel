@@ -4,6 +4,7 @@ import { toast } from "sonner";
 import {
   apiRequest,
   refreshAccessToken,
+  resolveApiUrl,
   setApiAccessToken,
   setApiOrganizationId,
 } from "../lib/api";
@@ -151,9 +152,28 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     setIsAuthenticated(true);
   };
 
-  // Restore session on page refresh via httpOnly refresh cookie
+  // Restore session on page refresh via httpOnly refresh cookie (and pre-warm sleeping free-tier API)
   useEffect(() => {
     let active = true;
+    const isPublicPath =
+      typeof window !== "undefined" &&
+      (window.location.pathname === "/" ||
+        window.location.pathname === "/login" ||
+        window.location.pathname === "/signup" ||
+        window.location.pathname.startsWith("/investor/"));
+    const hasLocalOrgHint =
+      typeof window !== "undefined" &&
+      Boolean(window.localStorage.getItem(ACTIVE_ORG_STORAGE_KEY));
+
+    // Gently wake up sleeping Render backend in the background without blocking UI
+    void fetch(resolveApiUrl("/api/health")).catch(() => {});
+
+    // On public routes with no previous session hint, unlock UI immediately (no 30-50s spinner!)
+    if (isPublicPath && !hasLocalOrgHint) {
+      setIsBootstrapping(false);
+      return;
+    }
+
     (async () => {
       try {
         const token = await refreshAccessToken();
